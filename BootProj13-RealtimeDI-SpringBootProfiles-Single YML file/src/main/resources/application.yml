@@ -1,0 +1,65 @@
+# activate the profile 
+
+spring:
+ profile:
+  active:prod
+ 
+---
+# for dev.profile
+spring:
+  config:
+    activate:
+      on-profile: dev # 'on-profile: dev' should be on the same line
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    url: jdbc:mysql://localhost:3306/campusx
+    password: Shoiab@123
+    type: org.apache.commons.dbcp2.BasicDataSource
+    dbcp2:
+      min-idle: 10
+      max-total: 100
+---
+# for test profiles
+spring:
+  config:
+    activate:
+      on-profile: test # This configuration applies when the 'test' profile is active
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    url: jdbc:mysql://localhost:3306/campusx
+    password: Shoiab@123
+    type: com.mchange.v2.c3p0.ComboPooledDataSource # Corrected type
+    c3p0: # These properties are nested under datasource for Spring Boot to pick them up
+      max-pool-size: 100 # C3P0 uses maxPoolSize, not max-total
+      min-pool-size: 10 # C3P0 uses minPoolSize, not min-idle
+---
+# for uat profiles
+spring:
+ config:
+   activate:
+     on-profile: uat # Changed to 'uat' based on your comment, adjust if 'test' is intended
+datasource: # This 'datasource' key must be properly indented under 'spring'
+driver-class-name: com.mysql.cj.jdbc.Driver
+username: root
+url: jdbc:mysql://localhost:3306/campusx
+password: Shoiab@123
+jpa: # This 'jpa' key must be at the same level as 'datasource' under 'spring'
+hibernate:
+ddl-auto: update
+---
+# for prod. profile
+spring:
+  config:
+    activate:
+      on-profile: prod # This configuration applies when the 'prod' profile is active
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    url: jdbc:mysql://localhost:3306/campusx # URL usually comes before Hikari config
+    password: Shoiab@123
+    hikari: # HikariCP specific properties
+      maximum-pool-size: 20
+      minimum-idle: 5
+---
